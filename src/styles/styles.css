@@ -1,0 +1,262 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --white: #fff;
+  --black: #212121;
+  --primary: #3b458d;
+  --secondary: #4551ac;
+  --general-info-background: #c6e2fd;
+  --accent: #29afdb;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  font-family: "Roboto", sans-serif;
+}
+
+header > span {
+  font-weight: 900;
+  font-size: 3rem;
+  color: var(--black)
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--primary);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--secondary);
+}
+
+.forms-column h1,
+.forms-column h2,
+.forms-column h3 {
+  color: var(--black);
+} 
+
+span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--black);
+}
+
+header {
+  max-height: 80px;
+  border-bottom: var(--black) solid 2px;
+  background-color: var(--primary);
+}
+
+header > span {
+  color: var(--white)
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button {
+  padding: 1%;
+  border-radius: 10px;
+  border: none;
+}
+
+button:hover {
+  cursor: pointer;
+  box-shadow: 2px 2px 5px var(--black);
+}
+
+.margin-bottom-10 {
+  margin-bottom: 10px;
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  height: 100vh;
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.suggestion-list {
+  position: absolute;
+  top: 65%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 80px;
+  overflow-y: auto;
+  list-style: none;
+  background-color: var(--white);
+  border: var(--primary) solid 1px;
+  padding: 0;
+}
+
+.suggestion-list li {
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.forms-column, 
+.preview-column, 
+.preview-cv {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.forms-column, 
+.preview-column .preview-section {
+  padding: 0 10px;
+}
+
+.forms-column {
+  border-right: var(--black) solid 1px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.forms-column > div {
+  max-width: 90%;
+}
+
+.education-form, 
+.experience-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-form {
+  display: flex;
+  gap: 10px;
+}
+
+.skills-list {
+  display: flex;
+  gap: 1%;
+}
+
+.forms-column .education-entry, 
+.forms-column .experience-entry {
+  padding: 10px;
+  border-bottom: var(--primary) solid 1px;
+}
+
+.forms-column .skill-entry {
+  display: flex;
+  border-radius: 30px;
+  border: var(--black) 1px solid;
+  align-items: center;
+  padding: 5px;
+  gap: 2px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.form-dates {
+  display: flex;
+  gap: 50px;
+}
+
+.delete-entry-button {
+  background-color: red;
+  max-width: fit-content;
+}
+
+.add-entry-button {
+  background-color: limegreen;
+  max-width: fit-content;
+}
+
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-column .preview-general-info {
+  display: flex;
+  background-color: var(--general-info-background);
+  padding-bottom: 20px;
+  font-style: italic;
+}
+
+.preview-info-description {
+  padding: 0 10px;
+  text-align: justify;
+}
+
+.preview-column .education-entry, 
+.preview-column .experience-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-column .preview-skills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.preview-column .skill-entry {
+  display: flex;
+  border-radius: 30px;
+  background-color: var(--accent);
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+}
+
+.preview-column .skill-entry span {
+  font-weight: 700;
+  max-width: fit-content;
+}
+
+.experience-date, 
+.education-date {
+  font-style: italic;
+}
+
+.print-button {
+  background-color: yellow;
+  margin: 10px;
+}
+
+@media print
+{    
+  .no-print, 
+  .no-print * {
+    display: none !important;
+  }
+
+  .printable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
