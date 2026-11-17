@@ -24,20 +24,63 @@ export default function App() {
     localStorage.setItem(DATA_KEY, JSON.stringify(cvData))
   }, [cvData]);
 
-  const addItem = () => {
-    //TODO: To be impemented
+  const addItem = (sectionId, newItem) => {
+    setCvData((prevData) => (
+      prevData.map((section) => {
+        if(section.id === sectionId) {
+          return {...section, data: [...section.data, newItem]}
+        };
+
+        return section;
+      })
+    ));
   };
 
-  const updateItem = () => {
-    //TODO: To be impemented
+  const updateItem = (sectionId, fieldName, newValue, itemId = null) => {
+    setCvData((prevData) => (
+      prevData.map((section) => {
+        if(section.id === sectionId) {
+          if(Array.isArray(section.data)) {
+            return {...section, data: section.data.map((item) => {
+              if(item.id === itemId) {
+                return {...item, [fieldName]: newValue};
+              }
+
+              return item;
+            })};
+          }
+          else {
+            return {...section, data: {...section.data, [fieldName]: newValue}};
+          };
+        };
+
+        return section;
+      })
+    ));
   };
 
-  const deleteItem = () => {
-    //TODO: To be impemented
+  const deleteItem = (sectionId, itemId) => {
+    setCvData((prevData) => (
+      prevData.map((section) => {
+        if(section.id === sectionId) {
+          return {...section, data: section.data.filter(item => item.id !== itemId)};
+        };
+
+        return section;
+      })
+    ));
   };
 
-  const updateTitle = () => {
-    //TODO: To be impemented
+  const updateTitle = (sectionId, newTitle) => {
+    setCvData((prevData) => (
+      prevData.map((section) => {
+        if(section.id === sectionId) {
+          return {...section, title: newTitle};
+        };
+
+        return section;
+      })
+    ));
   };
 
   return (
@@ -60,6 +103,10 @@ export default function App() {
                 id={section.id}
                 title={section.title}
                 data={section.data}
+                onAdd={addItem}
+                onUpdate={updateItem}
+                onDelete={deleteItem}
+                onUpdateTitle={updateTitle}
               />
             );
           })};

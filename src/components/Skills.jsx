@@ -1,25 +1,34 @@
 import { useState } from "react";
 
-export function Skills({data, onAdd, onDelete}) {
-  const [newSkillText, setNewSkill] = useState()
+export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}) {
+  const [newSkill, setNewSkill] = useState("")
 
   const handleAddClick = () => {
-    if(newSkillText.trim() === '') return;
+    if(newSkill.trim() === "") return;
 
-    onAdd(newSkillText);
-    setNewSkill('');
+    const skill = {id: crypto.randomUUID(), skill: newSkill.trim()}
+
+    onAdd(id, skill);
+    setNewSkill("");
   };
 
   return (
     <div className="skills-form">
-      <h2>Skills</h2>
+      <h2>
+        <input
+          type="text"
+          name="sectionName"
+          value={title}
+          onChange={(e) => onUpdateTitle(id, e.target.value)}
+        />
+      </h2>
 
       <div className="skills-list margin-bottom-10">
         {data.map((item) => {
           return (
             <div key={item.id} className="skill-entry">
               <span className="skill-info">{item.skill}</span>
-              <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
+              <button type="button" className="delete-entry-button" onClick={() => onDelete(id, item.id)}>
                 X
               </button>
             </div>
@@ -32,7 +41,7 @@ export function Skills({data, onAdd, onDelete}) {
           type="text"
           name="skill"
           placeholder="Es. Microsoft Office"
-          value={newSkillText}
+          value={newSkill}
           onChange={(e) => setNewSkill(e.target.value)}
         />
         <button type="button" className="add-entry-button" onClick={handleAddClick}>

@@ -1,23 +1,30 @@
-export function GeneralInfo({data, onChange}) {
+export default function GeneralInfo({id, title, data, onUpdate, onUpdateTitle}) {
   return (
       <div className="general-info-form">
-        <h2>General Information</h2>
+        <h2>
+          <input
+          type="text"
+          name="sectionTitle"
+          value={title}
+          onChange={(e) => onUpdateTitle(id, e.target.value)}
+          />
+        </h2>
 
         <div className="form-field">
           <label>First Name</label>
           <input 
             type="text"
             name="firstName"
-            value={data.firstName || ''}
-            onChange={onChange}
+            value={data.firstName || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
 
-          <label>First Name</label>
+          <label>Last Name</label>
           <input 
             type="text"
             name="lastName"
-            value={data.lastName || ''}
-            onChange={onChange}
+            value={data.lastName || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
 
@@ -25,8 +32,8 @@ export function GeneralInfo({data, onChange}) {
           <label>Description</label>
           <textarea
             name="description"
-            value={data.description}
-            onChange={onChange}
+            value={data.description || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
 
@@ -35,8 +42,8 @@ export function GeneralInfo({data, onChange}) {
           <input 
             type="text"
             name="email"
-            value={data.email || ''}
-            onChange={onChange}
+            value={data.email || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
 
@@ -46,8 +53,8 @@ export function GeneralInfo({data, onChange}) {
           <input 
             type="text"
             name="phone"
-            value={data.phone || ''}
-            onChange={onChange}
+            value={data.phone || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
         
@@ -56,8 +63,8 @@ export function GeneralInfo({data, onChange}) {
           <input 
             type="text"
             name="address"
-            value={data.address || ''}
-            onChange={onChange}
+            value={data.address || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
         
@@ -68,8 +75,8 @@ export function GeneralInfo({data, onChange}) {
           <input 
             type="text"
             name="city"
-            value={data.city || ''}
-            onChange={onChange}
+            value={data.city || ""}
+            onChange={(e) => onUpdate(id, e.target.name, e.target.value)}
           />
         </div>
       </div>

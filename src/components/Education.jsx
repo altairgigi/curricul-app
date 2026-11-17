@@ -1,17 +1,41 @@
 import { SchoolNameInput } from "./SchoolNameInput";
 
-export function Education({data, onAdd, onChange, onDelete}) {
+export default function Education({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
+  const handleAdd = () => {
+    const newEducation = {
+      id: crypto.randomUUID(),
+      school: "",
+      title: "",
+      dateBegin: "",
+      dateEnd: "",
+      ongoing: false,
+      grade: ""
+    };
+
+    onAdd(id, newEducation);
+  };
+  
+  const handleItemChange = (itemId, fieldName, value) => {
+    onUpdate(id, fieldName, value, itemId);
+  };
+  
   return (
     <div className="education-form">
-      <h2>Education</h2>
+      <h2>
+        <input
+          type="text"
+          name="sectionTitle"
+          value={title}
+          onChange={(e) => onUpdateTitle(id, e.target.value)}
+        />
+      </h2>
 
       {data.map((item) => {
         return (
           <div key={item.id} className="education-entry margin-bottom-10">
             <SchoolNameInput
-              key={item.id}
               item={item}
-              onChange={onChange}
+              onChange={handleItemChange}
             />
 
             <div className="form-field">
@@ -19,8 +43,8 @@ export function Education({data, onAdd, onChange, onDelete}) {
               <input
                 type="text"
                 name="title"
-                value={item.title || ''}
-                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                value={item.title || ""}
+                onChange={(e) => handleItemChange(item.id, e.target.name, e.target.value)}
               />
             </div>
 
@@ -30,8 +54,8 @@ export function Education({data, onAdd, onChange, onDelete}) {
                 <input
                   type="date"
                   name="dateBegin"
-                  value={item.dateBegin || ''}
-                  onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                  value={item.dateBegin || ""}
+                  onChange={(e) => handleItemChange(item.id, e.target.name, e.target.value)}
                 />
               </div>
 
@@ -40,8 +64,8 @@ export function Education({data, onAdd, onChange, onDelete}) {
                 <input
                   type="date"
                   name="dateEnd"
-                  value={item.dateEnd || ''}
-                  onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                  value={item.dateEnd || ""}
+                  onChange={(e) => handleItemChange(item.id, e.target.name, e.target.value)}
                 />
               </div>
 
@@ -50,7 +74,8 @@ export function Education({data, onAdd, onChange, onDelete}) {
                 <input 
                   type="checkbox"
                   name="ongoing"
-                  onChange={(e) => onChange(item.id, e.target.name, e.target.checked)}
+                  checked={item.ongoing || false}
+                  onChange={(e) => handleItemChange(item.id, e.target.name, e.target.checked)}
                 />
               </div>
             </div>
@@ -60,19 +85,19 @@ export function Education({data, onAdd, onChange, onDelete}) {
               <input
                 type="text"
                 name="grade"
-                value={item.grade || ''}
-                onChange={(e) => onChange(item.id, e.target.name, e.target.value)}
+                value={item.grade || ""}
+                onChange={(e) => handleItemChange(item.id, e.target.name, e.target.value)}
               />
             </div>
 
-            <button type="button" className="delete-entry-button" onClick={() => onDelete(item.id)}>
+            <button type="button" className="delete-entry-button" onClick={() => onDelete(id, item.id)}>
               Delete
             </button>
           </div>
         );
       })}
 
-      <button type="button" className="add-entry-button" onClick={onAdd}>
+      <button type="button" className="add-entry-button" onClick={handleAdd}>
         Add Education
       </button>
     </div>
