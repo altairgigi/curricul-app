@@ -7,7 +7,7 @@ import Skills from './components/Skills';
 import CvPreview from './components/CvPreview';
 
 const DATA_KEY = "CvData";
-const SECTION_COMPONENTS = {
+const FORM_MAP = {
   general: GeneralInfo,
   education: Education,
   experience: Experience,
@@ -91,7 +91,7 @@ export default function App() {
       <div className='wrapper'>
         <div className='forms-column no-print'>
           {cvData.map((section) => {
-            const SectionComponent = SECTION_COMPONENTS[section.type];
+            const SectionComponent = FORM_MAP[section.type];
 
             if(!SectionComponent) {
               return null;
@@ -109,7 +109,7 @@ export default function App() {
                 onUpdateTitle={updateTitle}
               />
             );
-          })};
+          })}
         </div>
         
         <CvPreview data={cvData} />

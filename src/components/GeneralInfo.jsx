@@ -1,15 +1,6 @@
-export default function GeneralInfo({id, title, data, onUpdate, onUpdateTitle}) {
+export default function GeneralInfo({id, data, onUpdate}) {
   return (
       <div className="general-info-form">
-        <h2>
-          <input
-          type="text"
-          name="sectionTitle"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-          />
-        </h2>
-
         <div className="form-field">
           <label>First Name</label>
           <input 

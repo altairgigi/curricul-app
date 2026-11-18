@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-export function SchoolNameInput({item, onChange}) {
+export default function SchoolNameInput({item, onChange}) {
   const [suggestions, setSuggestions] = useState([]);
   const [isOpen, setIsOpen] = useState(false)
 

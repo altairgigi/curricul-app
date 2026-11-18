@@ -1,4 +1,4 @@
-import { SchoolNameInput } from "./SchoolNameInput";
+import SchoolNameInput from "./SchoolNameInput";
 
 export default function Education({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
   const handleAdd = () => {
