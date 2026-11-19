@@ -112,7 +112,7 @@ export default function CvPreview({data}) {
         })}
       </div>
       
-      <div className="cv-button no-print">
+      <div className="preview-control-panel no-print">
         <button type='button' className="print-button" onClick={handlePrint}>
           Print / Save
         </button>
