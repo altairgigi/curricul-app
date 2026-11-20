@@ -121,6 +121,21 @@ export default function App() {
     });
   };
 
+  const moveSection = (id, direction) => {
+    setCvData((prevData) => {
+      const src = cvData.findIndex(section => section.id === id);
+      const dst = src + direction;
+  
+      if(dst <  1 || dst >= cvData.length) {
+        return prevData;
+      }
+
+      const newData = [...prevData];
+      [newData[src], newData[dst]] = [newData[dst], newData[src]]
+      return newData;
+    })
+  };
+
   const clearCv = () => {
     if (!window.confirm("Do you really want to clear the CV?")) return;
 
@@ -219,18 +234,38 @@ export default function App() {
                 <div className="section-control-panel">
                   {section.type !== "general" && (
                     <>
-                      <button type='button' className='section-button'>
+                      <button 
+                        type="button"
+                        title="Move Up"
+                        className="section-button"
+                        onClick={() => moveSection(section.id, -1)}
+                      >
                         &uarr;
                       </button>
-                      <button type='button' className='section-button'>
+                      <button
+                        type="button" 
+                        title="Move Down"
+                        className="section-button" 
+                        onClick={() => moveSection(section.id, +1)}
+                      >
                         &darr;
                       </button>
-                      <button type='button' className='section-button delete-section-button' onClick={() => deleteSection(section.id)}>
+                      <button 
+                        type="button"
+                        title="Delete"
+                        className="section-button
+                        delete-section-button"
+                        onClick={() => deleteSection(section.id)}
+                      >
                         &times;
                       </button>
                     </>
                   )}
-                  <button type='button' className='section-button clear-section-button' onClick={() => clearSection(section.id)}>
+                  <button
+                    type="button" 
+                    title="Clear"
+                    className="section-button clear-section-button" 
+                    onClick={() => clearSection(section.id)}>
                     &#8634;
                   </button>
                 </div>
@@ -248,11 +283,22 @@ export default function App() {
                 <option value="experience">Experience</option>
                 <option value="skills">Skills</option>
               </select>
-              <button type='button' disabled={!selectedSection} className="add-section-button" onClick={() => addSection(selectedSection)}>
+              <button 
+                type="button"
+                title="Add a new section"
+                disabled={!selectedSection}
+                className="add-section-button"
+                onClick={() => addSection(selectedSection)}
+              >
                 Add Section
               </button>
             </div>
-            <button type='button' className="clear-button" onClick={() => clearCv()}>
+            <button
+              type="button"
+              title="Clear the CV"
+              className="clear-button"
+              onClick={() => clearCv()}
+            >
               Clear CV
             </button>
           </div>

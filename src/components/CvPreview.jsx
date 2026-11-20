@@ -113,7 +113,12 @@ export default function CvPreview({data}) {
       </div>
       
       <div className="preview-control-panel no-print">
-        <button type='button' className="print-button" onClick={handlePrint}>
+        <button
+          type="button"
+          title="Print or save the CV as PDF"
+          className="print-button"
+          onClick={handlePrint}
+        >
           Print / Save
         </button>
       </div>

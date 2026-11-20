@@ -29,7 +29,7 @@ export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}
             <div key={item.id} className="skill-entry">
               <span className="skill-info">{item.skill}</span>
               <button type="button" className="delete-entry-button" onClick={() => onDelete(id, item.id)}>
-                X
+                &times;
               </button>
             </div>
           );

@@ -130,17 +130,13 @@ button:hover {
 
 .forms-column, 
 .preview-column .preview-section {
-  padding: 0 10px;
+  padding: 5px 20px;
 }
 
 .forms-column {
   border-right: var(--black) solid 1px;
   overflow-y: auto;
   min-height: 0;
-}
-
-.forms-column > div {
-  max-width: 90%;
 }
 
 .education-form, 
@@ -156,7 +152,8 @@ button:hover {
 
 .skills-list {
   display: flex;
-  gap: 1%;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .forms-column .education-entry, 
@@ -167,11 +164,11 @@ button:hover {
 
 .forms-column .skill-entry {
   display: flex;
-  border-radius: 30px;
+  border-radius: 10px;
   border: var(--black) 1px solid;
   align-items: center;
   padding: 5px;
-  gap: 2px;
+  gap: 5px;
 }
 
 .form-section {
@@ -181,7 +178,7 @@ button:hover {
   margin: 5px 0;
   border: var(--secondary) solid 1px;
   border-radius: 10px;
-  box-shadow: var(--black);
+  box-shadow: 2px 2px 5px var(--black);
 }
 
 .form-section > :first-child {
@@ -193,6 +190,20 @@ button:hover {
   flex-direction: column;
   gap: 10px;
   padding: 10px 0;
+}
+
+.section-button {
+  padding: 6px;
+}
+
+.delete-section-button {
+  background-color: red;
+  color: var(--white);
+}
+
+.clear-section-button {
+  background-color: var(--accent);
+  color: var(--white);
 }
 
 .form-field {
@@ -208,7 +219,9 @@ button:hover {
 
 .delete-entry-button {
   background-color: red;
+  color: var(--white);
   max-width: fit-content;
+  padding: 5px;
 }
 
 .add-entry-button {
@@ -278,8 +291,15 @@ button:hover {
   gap: 10px;
 }
 
+.clear-button {
+  background-color: red;
+  color: var(--white);
+  padding: 10px;
+}
+
 .print-button {
-  background-color: yellow;
+  background-color: green;
+  color: var(--white);
   padding: 10px;
 }
 
