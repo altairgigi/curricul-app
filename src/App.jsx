@@ -3,6 +3,8 @@ import defaultData from './data/defaultData';
 import GeneralInfo from './components/GeneralInfo';
 import Education from './components/Education';
 import Experience from './components/Experience';
+import Languages from './components/Languages';
+import Publications from './components/Publications';
 import Skills from './components/Skills';
 import CvPreview from './components/CvPreview';
 
@@ -11,6 +13,8 @@ const FORM_MAP = {
   general: GeneralInfo,
   education: Education,
   experience: Experience,
+  languages: Languages,
+  publications: Publications,
   skills: Skills
 };
 
@@ -42,6 +46,7 @@ export default function App() {
             city: ""
           }
         };
+
       case "education":
         return {
           id: crypto.randomUUID(),
@@ -74,6 +79,37 @@ export default function App() {
               dateBegin: "",
               dateEnd: "",
               ongoing: false
+            }
+          ]
+        }
+
+      case "languages":
+        return {
+          id: crypto.randomUUID(),
+          type: "languages",
+          title: "Lingue",
+          data: []
+        }
+
+      case "publications":
+        return {
+          id: crypto.randomUUID(),
+          type: "publications",
+          title: "Pubblicazioni",
+          data: [
+            {
+              id: crypto.randomUUID(),
+              title: "",
+              format: "",
+              journal: "",
+              issue: "",
+              book: "",
+              author: "",
+              startPage: "",
+              endPage: "",
+              publisher: "",
+              place: "",
+              year: ""
             }
           ]
         }
@@ -281,6 +317,8 @@ export default function App() {
                 <option value="" disabled>Choose a section</option>
                 <option value="education">Education</option>
                 <option value="experience">Experience</option>
+                <option value="languages">Languages</option>
+                <option value="publications">Publications</option>
                 <option value="skills">Skills</option>
               </select>
               <button 

@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}) {
-  const [newSkill, setNewSkill] = useState("")
+  const [newSkill, setNewSkill] = useState("");
 
-  const handleAddClick = () => {
+  const handleAdd = () => {
     if(newSkill.trim() === "") return;
 
     const skill = {id: crypto.randomUUID(), skill: newSkill.trim()}
@@ -36,7 +36,7 @@ export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}
         })}
       </div>
 
-      <div className="skill-form margin-bottom-10">
+      <div className="add-button-form margin-bottom-10">
         <input
           type="text"
           name="skill"
@@ -44,7 +44,7 @@ export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}
           value={newSkill}
           onChange={(e) => setNewSkill(e.target.value)}
         />
-        <button type="button" className="add-entry-button" onClick={handleAddClick}>
+        <button type="button" className="add-entry-button" onClick={handleAdd}>
           Add Skill
         </button>
       </div>

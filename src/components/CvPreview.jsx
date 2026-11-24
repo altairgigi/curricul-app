@@ -88,6 +88,87 @@ export default function CvPreview({data}) {
                 </div>
               );
 
+            case "languages":
+              if (section.data.length === 0) return null;
+              
+              return (
+                <div className="preview-section" key={section.id}>
+                  <h2>{section.title}</h2>
+                  
+                  <div className="preview-languages">
+                    {section.data.map((item) => {
+                      return (
+                        <div key={item.id} className="language-entry">
+                          <h3 className="language-info">{item.language}</h3>
+
+                          {item.native ? (
+                            <>
+                              <span>Mothertongue</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Speaking: {item.speaking}</span>
+                              <span>Writing: {item.writing}</span>
+                              <span>Reading: {item.reading}</span>
+                              <span>Listening: {item.listening}</span>
+                            </>
+                          )}
+
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+
+            case "publications":
+              if (section.data.length === 0) return null;
+              
+              return (
+                <div className="preview-section" key={section.id}>
+                  <h2>{section.title}</h2>
+                  
+                  <h3>Books</h3>
+                  {section.data.map((item) => {
+                    if(item.format === "book") {
+                      return (
+                        <div key={item.id} className="publication-entry">
+                          <span>
+                            <em>{item.title}</em>, {item.publisher}, {item.place}, {item.year}
+                          </span>
+                        </div>
+                      );
+                    }
+                  })}
+
+                  <h3>Book Chapters</h3>
+                  {section.data.map((item) => {
+                    if(item.format === "chapter") {
+                      return (
+                        <div key={item.id} className="publication-entry">
+                          <span>
+                            "{item.title}", in {item.author}, <em>{item.book}</em>, pp. {item.firstPage}-{item.lastPage}, {item.publisher}, {item.place}, {item.year}
+                          </span>
+                        </div>
+                      );
+                    }
+                  })}
+                  
+                  <h3>Journal Articles</h3>
+                  {section.data.map((item) => {
+                    if(item.format === "article") {
+                      return (
+                        <div key={item.id} className="publication-entry">
+                          <span>
+                            "{item.title}", in <em>{item.journal}</em>, {item.issue}, pp. {item.firstPage}-{item.lastPage}, {item.publisher}, {item.place}, {item.year}
+                          </span>
+                        </div>
+                      );
+                    }
+                  })}
+                </div>
+              );
+
             case "skills":
               if (section.data.length === 0) return null;
               
@@ -106,6 +187,7 @@ export default function CvPreview({data}) {
                   </div>
                 </div>
               );
+
             default:
               return null;
           };

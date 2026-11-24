@@ -140,14 +140,48 @@ button:hover {
 }
 
 .education-form, 
-.experience-form {
+.experience-form,
+.languages-form,
+.publications-form {
   display: flex;
   flex-direction: column;
 }
 
-.skill-form {
+.languages-form {
   display: flex;
   gap: 10px;
+}
+
+.languages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.language-entry {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  gap: 10px;
+  border-bottom: var(--primary) solid 1px;
+}
+
+.language-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: auto repeat(6, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+
+.skills-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .skills-list {
@@ -156,8 +190,14 @@ button:hover {
   gap: 4px;
 }
 
+.add-button-form {
+  display: flex;
+  gap: 10px;
+}
+
 .forms-column .education-entry, 
-.forms-column .experience-entry {
+.forms-column .experience-entry,
+.forms-column .publication-entry {
   padding: 10px;
   border-bottom: var(--primary) solid 1px;
 }
@@ -183,6 +223,7 @@ button:hover {
 
 .form-section > :first-child {
   flex: 1;
+  min-width: 0;
 }
 
 .section-control-panel {
@@ -212,7 +253,8 @@ button:hover {
   padding-bottom: 20px;
 }
 
-.form-dates {
+.form-dates,
+.form-pages {
   display: flex;
   gap: 50px;
 }
@@ -253,10 +295,19 @@ button:hover {
   flex-direction: column;
 }
 
-.preview-column .preview-skills {
+.preview-languages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.preview-skills {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
+}
+
+.preview-column .language-entry {
+  border: none;
 }
 
 .preview-column .skill-entry {
