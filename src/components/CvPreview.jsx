@@ -1,4 +1,4 @@
-export default function CvPreview({data}) {
+export default function CvPreview({data, theme}) {
   const handlePrint = () => {
     window.print();
   };
@@ -27,7 +27,7 @@ export default function CvPreview({data}) {
 
   return (
     <div className="preview-column">
-      <div className="preview-cv printable">
+      <div className="preview-cv printable" data-theme={theme}>
         {data.map((section) => {
           switch (section.type) {
             case "general":

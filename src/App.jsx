@@ -23,6 +23,7 @@ export default function App() {
     const storedData = localStorage.getItem(DATA_KEY);
     return storedData ? JSON.parse(storedData) : defaultData;
   });
+  const [theme, setTheme] = useState("blue");
   const [selectedSection, setSelectedSection] = useState("");
 
   useEffect(() => {
@@ -309,7 +310,7 @@ export default function App() {
             );
           })}
           <div className="form-control-panel">
-            <div className="form-section-selection">
+            <div className="form-section-selector">
               <select 
                 value={selectedSection}
                 onChange={(e) => setSelectedSection(e.target.value)}
@@ -331,6 +332,20 @@ export default function App() {
                 Add Section
               </button>
             </div>
+
+            <div className='theme-selector'>
+              <label>Theme</label>
+              <select 
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+              >
+                <option value="blue">Blue</option>
+                <option value="red">Red</option>
+                <option value="green">Green</option>
+                <option value="gray">Gray</option>
+              </select>
+            </div>
+
             <button
               type="button"
               title="Clear the CV"
@@ -342,7 +357,7 @@ export default function App() {
           </div>
         </div>
         
-        <CvPreview data={cvData} />
+        <CvPreview data={cvData} theme={theme}/>
       </div>
     </div>
   );
