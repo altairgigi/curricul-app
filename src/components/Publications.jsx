@@ -1,4 +1,4 @@
-export default function Publications({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
+export default function Publications({id, data, onAdd, onUpdate, onDelete}) {
   const handleAdd = () => {
     const newPublication = {
       id: crypto.randomUUID(),
@@ -24,15 +24,6 @@ export default function Publications({id, title, data, onAdd, onUpdate, onDelete
 
   return (
     <div className="publications-form">
-      <h2>
-        <input
-          type="text"
-          name="sectionTitle"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-        />
-      </h2>
-
       {data.map((item) => {
         return (
           <div key={item.id} className="publication-entry margin-bottom-10">

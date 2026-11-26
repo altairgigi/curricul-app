@@ -1,0 +1,75 @@
+export default function FormSection({section, SectionComponent, isCollapsed, addItem, updateItem, deleteItem, onUpdateTitle, onToggleCollapse, moveSection, deleteSection, clearSection}) {
+  return(
+    <div className="form-section">
+      <div className="section-main">
+        <div className="section-header">
+          <h2>
+            <input
+              type="text"
+              name="sectionTitle"
+              value={section.title}
+              onChange={(e) => onUpdateTitle(section.id, e.target.value)}
+            />
+          </h2>
+        </div>
+        <div className={`section-body-wrapper ${isCollapsed ? "collapsed" : ""}`}>
+          <div className="section-body">
+            <SectionComponent
+              id={section.id}
+              data={section.data}
+              onAdd={addItem}
+              onUpdate={updateItem}
+              onDelete={deleteItem}
+            />
+          </div>
+        </div>
+      </div>
+      <div className={`section-control-panel ${isCollapsed ? "collapsed" : ""}`}>
+        <button 
+          type="button"
+          title={isCollapsed ? "Expand" : "Collapse"}
+          className="section-button"
+          onClick={() => onToggleCollapse(section.id)}
+        >
+          {isCollapsed ? "+" : "-"}
+        </button>
+        {section.type !== "general" && (
+          <>
+            <button 
+              type="button"
+              title="Move Up"
+              className="section-button"
+              onClick={() => moveSection(section.id, -1)}
+            >
+            	&uarr;
+            </button>
+            <button
+              type="button" 
+              title="Move Down"
+              className="section-button" 
+              onClick={() => moveSection(section.id, +1)}
+            >
+              &darr;
+            </button>
+            <button 
+              type="button"
+              title="Delete"
+              className="section-button
+              delete-section-button"
+              onClick={() => deleteSection(section.id)}
+            >
+              &times;
+            </button>
+          </>
+        )}
+        <button
+          type="button" 
+          title="Clear"
+          className="section-button clear-section-button" 
+          onClick={() => clearSection(section.id)}>
+          &#8634;
+        </button>
+      </div>
+    </div>
+  )
+};

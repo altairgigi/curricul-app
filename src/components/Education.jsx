@@ -1,6 +1,6 @@
 import SchoolNameInput from "./SchoolNameInput";
 
-export default function Education({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
+export default function Education({id, data, onAdd, onUpdate, onDelete}) {
   const handleAdd = () => {
     const newEducation = {
       id: crypto.randomUUID(),
@@ -21,15 +21,6 @@ export default function Education({id, title, data, onAdd, onUpdate, onDelete, o
   
   return (
     <div className="education-form">
-      <h2>
-        <input
-          type="text"
-          name="sectionTitle"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-        />
-      </h2>
-
       {data.map((item) => {
         return (
           <div key={item.id} className="education-entry margin-bottom-10">

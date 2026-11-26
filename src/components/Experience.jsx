@@ -1,4 +1,4 @@
-export default function Experience({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
+export default function Experience({id, data, onAdd, onUpdate, onDelete}) {
   const handleAdd = () => {
     const newExperience = {
       id: crypto.randomUUID(),
@@ -15,15 +15,6 @@ export default function Experience({id, title, data, onAdd, onUpdate, onDelete, 
   
   return (
     <div className="experience-form">
-      <h2>
-        <input
-          type="text"
-          name="sectionTitle"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-        />
-      </h2>
-
       {data.map((item) => {
         return (
           <div key={item.id} className="experience-entry margin-bottom-10">

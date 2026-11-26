@@ -3,7 +3,7 @@ import { useState, Fragment } from "react";
 const COMPETENCES = ["speaking", "writing", "listening", "reading"];
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
-export default function Languages({id, title, data, onAdd, onUpdate, onDelete, onUpdateTitle}) {
+export default function Languages({id, data, onAdd, onUpdate, onDelete}) {
   const [newLanguage, setNewLanguage] = useState("");
 
   const handleAdd = () => {
@@ -25,15 +25,6 @@ export default function Languages({id, title, data, onAdd, onUpdate, onDelete, o
 
   return (
     <div className="languages-form">
-      <h2>
-        <input
-          type="text"
-          name="sectionName"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-        />
-      </h2>
-
       <div className="languages-list margin-bottom-10">
         {data.map((item) => {
           return (

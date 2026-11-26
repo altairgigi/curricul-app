@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 export default function CvPreview({data, theme}) {
   const handlePrint = () => {
     window.print();
@@ -96,27 +98,36 @@ export default function CvPreview({data, theme}) {
                   <h2>{section.title}</h2>
                   
                   <div className="preview-languages">
-                    {section.data.map((item) => {
-                      return (
-                        <div key={item.id} className="language-entry">
-                          <h3 className="language-info">{item.language}</h3>
+                    <div className="preview-languages-list">
+                      <span>Madrelingua</span>
+                      {section.data.filter((item) => item.native).map((item) => {
+                        return (
+                          <>
+                            <span className="language-name">{item.language}</span>
+                          </>
+                        );
+                      })}
+                    </div>
+                    <span>Lingue Straniere</span>
+                    <div className="preview-languages-grid">
+                      <span></span>
+                      <span>Parlato</span>
+                      <span>Ascolto</span>
+                      <span>Scrittura</span>
+                      <span>Lettura</span>
 
-                          {item.native ? (
-                            <>
-                              <span>Mothertongue</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>Speaking: {item.speaking}</span>
-                              <span>Writing: {item.writing}</span>
-                              <span>Reading: {item.reading}</span>
-                              <span>Listening: {item.listening}</span>
-                            </>
-                          )}
-
-                        </div>
-                      );
-                    })}
+                      {section.data.filter((item) => !item.native).map((item) => {
+                        return (
+                          <Fragment key={item.id}>
+                            <span className="language-name">{item.language}</span>
+                            <span className="language-level">{item.speaking || null}</span>
+                            <span className="language-level">{item.listening || null}</span>
+                            <span className="language-level">{item.writing || null}</span>
+                            <span className="language-level">{item.reading || null}</span>
+                          </Fragment>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               );
@@ -128,7 +139,7 @@ export default function CvPreview({data, theme}) {
                 <div className="preview-section" key={section.id}>
                   <h2>{section.title}</h2>
                   
-                  <h3>Books</h3>
+                  <h3>Libri</h3>
                   {section.data.map((item) => {
                     if(item.format === "book") {
                       return (
@@ -141,7 +152,7 @@ export default function CvPreview({data, theme}) {
                     }
                   })}
 
-                  <h3>Book Chapters</h3>
+                  <h3>Contributi in volume</h3>
                   {section.data.map((item) => {
                     if(item.format === "chapter") {
                       return (
@@ -154,7 +165,7 @@ export default function CvPreview({data, theme}) {
                     }
                   })}
                   
-                  <h3>Journal Articles</h3>
+                  <h3>Articoli</h3>
                   {section.data.map((item) => {
                     if(item.format === "article") {
                       return (

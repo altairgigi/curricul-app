@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import defaultData from './data/defaultData';
+import CvPreview from './components/CvPreview';
+import FormSection from './components/FormSection';
 import GeneralInfo from './components/GeneralInfo';
 import Education from './components/Education';
 import Experience from './components/Experience';
 import Languages from './components/Languages';
 import Publications from './components/Publications';
 import Skills from './components/Skills';
-import CvPreview from './components/CvPreview';
 
 const DATA_KEY = "CvData";
 const FORM_MAP = {
@@ -24,6 +25,7 @@ export default function App() {
     return storedData ? JSON.parse(storedData) : defaultData;
   });
   const [theme, setTheme] = useState("blue");
+  const [collapsedSections, setCollapsedSections] = useState({});
   const [selectedSection, setSelectedSection] = useState("");
 
   useEffect(() => {
@@ -158,12 +160,18 @@ export default function App() {
     });
   };
 
+  const collapseSection = (sectionId) => {
+    setCollapsedSections((prev) => {
+      return {...prev, [sectionId]: !prev[sectionId]};
+    });
+  };
+
   const moveSection = (id, direction) => {
     setCvData((prevData) => {
-      const src = cvData.findIndex(section => section.id === id);
+      const src = prevData.findIndex(section => section.id === id);
       const dst = src + direction;
   
-      if(dst <  1 || dst >= cvData.length) {
+      if(dst <  1 || dst >= prevData.length) {
         return prevData;
       }
 
@@ -258,55 +266,20 @@ export default function App() {
             }
 
             return (
-              <div className="form-section" key={section.id}>
-                <SectionComponent
-                  id={section.id}
-                  title={section.title}
-                  data={section.data}
-                  onAdd={addItem}
-                  onUpdate={updateItem}
-                  onDelete={deleteItem}
-                  onUpdateTitle={updateTitle}
-                />
-                <div className="section-control-panel">
-                  {section.type !== "general" && (
-                    <>
-                      <button 
-                        type="button"
-                        title="Move Up"
-                        className="section-button"
-                        onClick={() => moveSection(section.id, -1)}
-                      >
-                        &uarr;
-                      </button>
-                      <button
-                        type="button" 
-                        title="Move Down"
-                        className="section-button" 
-                        onClick={() => moveSection(section.id, +1)}
-                      >
-                        &darr;
-                      </button>
-                      <button 
-                        type="button"
-                        title="Delete"
-                        className="section-button
-                        delete-section-button"
-                        onClick={() => deleteSection(section.id)}
-                      >
-                        &times;
-                      </button>
-                    </>
-                  )}
-                  <button
-                    type="button" 
-                    title="Clear"
-                    className="section-button clear-section-button" 
-                    onClick={() => clearSection(section.id)}>
-                    &#8634;
-                  </button>
-                </div>
-              </div>
+              <FormSection
+                key={section.id}
+                section={section}
+                SectionComponent={SectionComponent}
+                addItem={addItem}
+                isCollapsed={!!collapsedSections[section.id]}
+                updateItem={updateItem}
+                deleteItem={deleteItem}
+                onUpdateTitle={updateTitle}
+                onToggleCollapse={collapseSection}
+                moveSection={moveSection}
+                deleteSection={deleteSection}
+                clearSection={clearSection}
+              />
             );
           })}
           <div className="form-control-panel">

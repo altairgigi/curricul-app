@@ -65,6 +65,10 @@ h2 {
   color: var(--primary);
 }
 
+h2 > input {
+  font-size: 1.5rem;
+}
+
 h3 {
   font-weight: 600;
   font-size: 1.5rem;
@@ -242,8 +246,23 @@ button:hover {
   box-shadow: 2px 2px 5px var(--black);
 }
 
-.form-section > :first-child {
+.section-main {
   flex: 1;
+  min-height: 0;
+}
+
+.section-body-wrapper {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.section-body-wrapper.collapsed {
+  grid-template-rows: 0fr;
+}
+
+.section-body {
+  overflow: hidden;
   min-width: 0;
 }
 
@@ -252,6 +271,12 @@ button:hover {
   flex-direction: column;
   gap: 10px;
   padding: 10px 0;
+}
+
+.section-control-panel.collapsed {
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
 }
 
 .section-button {
@@ -317,8 +342,31 @@ button:hover {
 }
 
 .preview-languages {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-languages-list {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.preview-languages-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.language-name {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.language-level {
+  color: var(--primary);
+  font-weight: 500;
 }
 
 .preview-skills {

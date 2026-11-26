@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}) {
+export default function Skills({id, data, onAdd, onDelete}) {
   const [newSkill, setNewSkill] = useState("");
 
   const handleAdd = () => {
@@ -14,15 +14,6 @@ export default function Skills({id, title, data, onAdd, onDelete, onUpdateTitle}
 
   return (
     <div className="skills-form">
-      <h2>
-        <input
-          type="text"
-          name="sectionName"
-          value={title}
-          onChange={(e) => onUpdateTitle(id, e.target.value)}
-        />
-      </h2>
-
       <div className="skills-list margin-bottom-10">
         {data.map((item) => {
           return (
