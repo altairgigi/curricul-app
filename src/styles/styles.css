@@ -112,6 +112,12 @@ button:hover {
   box-shadow: 2px 2px 5px var(--black);
 }
 
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
 .margin-bottom-10 {
   margin-bottom: 10px;
 }
@@ -241,6 +247,7 @@ button:hover {
   gap: 10px;
   padding: 10px;
   margin: 5px 0;
+  background-color: var(--white);
   border: var(--secondary) solid 1px;
   border-radius: 10px;
   box-shadow: 2px 2px 5px var(--black);

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Reorder } from 'framer-motion';
 import defaultData from './data/defaultData';
 import CvPreview from './components/CvPreview';
 import FormSection from './components/FormSection';
@@ -27,6 +28,8 @@ export default function App() {
   const [theme, setTheme] = useState("blue");
   const [collapsedSections, setCollapsedSections] = useState({});
   const [selectedSection, setSelectedSection] = useState("");
+
+  const [generalSection, ...draggableSections] = cvData;
 
   useEffect(() => {
     localStorage.setItem(DATA_KEY, JSON.stringify(cvData))
@@ -181,6 +184,10 @@ export default function App() {
     })
   };
 
+  const handleReorder = (newOrder) => {
+    setCvData(generalSection ? [generalSection, ...newOrder] : newOrder);
+  };
+
   const clearCv = () => {
     if (!window.confirm("Do you really want to clear the CV?")) return;
 
@@ -258,30 +265,48 @@ export default function App() {
       </header>
       <div className='wrapper'>
         <div className='forms-column no-print'>
-          {cvData.map((section) => {
-            const SectionComponent = FORM_MAP[section.type];
+          <FormSection 
+            key={generalSection.id}
+            section={generalSection}
+            SectionComponent={FORM_MAP[generalSection.type]}
+            isCollapsed={!!collapsedSections[generalSection.id]}
+            isDraggable={false}
+            updateItem={updateItem}
+            onToggleCollapse={collapseSection}
+            clearSection={clearSection}
+          />
+          <Reorder.Group 
+            as='div'
+            axis='y'
+            values={draggableSections}
+            onReorder={handleReorder}
+          >
+            {draggableSections.map((section) => {
+              const SectionComponent = FORM_MAP[section.type];
 
-            if(!SectionComponent) {
-              return null;
-            }
+              if(!SectionComponent) {
+                return null;
+              }
 
-            return (
-              <FormSection
-                key={section.id}
-                section={section}
-                SectionComponent={SectionComponent}
-                addItem={addItem}
-                isCollapsed={!!collapsedSections[section.id]}
-                updateItem={updateItem}
-                deleteItem={deleteItem}
-                onUpdateTitle={updateTitle}
-                onToggleCollapse={collapseSection}
-                moveSection={moveSection}
-                deleteSection={deleteSection}
-                clearSection={clearSection}
-              />
-            );
-          })}
+              return (
+                <FormSection
+                  key={section.id}
+                  section={section}
+                  SectionComponent={SectionComponent}
+                  isCollapsed={!!collapsedSections[section.id]}
+                  isDraggable={true}
+                  addItem={addItem}
+                  updateItem={updateItem}
+                  deleteItem={deleteItem}
+                  onUpdateTitle={updateTitle}
+                  onToggleCollapse={collapseSection}
+                  moveSection={moveSection}
+                  deleteSection={deleteSection}
+                  clearSection={clearSection}
+                />
+              );
+            })}
+          </Reorder.Group>
           <div className="form-control-panel">
             <div className="form-section-selector">
               <select 

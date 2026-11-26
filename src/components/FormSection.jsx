@@ -1,7 +1,21 @@
-export default function FormSection({section, SectionComponent, isCollapsed, addItem, updateItem, deleteItem, onUpdateTitle, onToggleCollapse, moveSection, deleteSection, clearSection}) {
-  return(
-    <div className="form-section">
+import { Reorder, useDragControls } from "framer-motion"
+
+export default function FormSection({section, SectionComponent, isCollapsed, isDraggable, addItem, updateItem, deleteItem, onUpdateTitle, onToggleCollapse, moveSection, deleteSection, clearSection}) {
+  const dragControls = useDragControls();
+
+  const cardContent = (
+    <>
       <div className="section-main">
+        {isDraggable && (
+          <div 
+            className="drag-handle"
+            role="button"
+            title="Drag to reorder"
+            onMouseDown={(e) => dragControls.start(e)}
+          >
+            &#9776;
+          </div>
+        )}
         <div className="section-header">
           <h2>
             <input
@@ -70,6 +84,22 @@ export default function FormSection({section, SectionComponent, isCollapsed, add
           &#8634;
         </button>
       </div>
-    </div>
-  )
+    </>
+  );
+
+  if (isDraggable) {
+    return (
+      <Reorder.Item
+        as="div"
+        value={section}
+        dragListener={false}
+        dragControls={dragControls}
+        className="form-section"
+      >
+        {cardContent}
+      </Reorder.Item>
+    );
+  };
+  
+  return <div className="form-section">{cardContent}</div>;
 };
