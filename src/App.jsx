@@ -338,8 +338,12 @@ export default function App() {
                 onChange={(e) => setTheme(e.target.value)}
               >
                 <option value="blue">Blue</option>
-                <option value="red">Red</option>
                 <option value="green">Green</option>
+                <option value="teal">Teal</option>
+                <option value="navy">Navy</option>
+                <option value="red">Red</option>
+                <option value="burgundy">Burgundy</option>
+                <option value="amber">Amber</option>
                 <option value="gray">Gray</option>
               </select>
             </div>

@@ -29,6 +29,34 @@
   --accent: #3bb273;
 }
 
+[data-theme="teal"] {
+  --primary: #165b63;
+  --secondary: #1f7a85;
+  --general-info-background: #d5f0f2;
+  --accent: #25a9b8;
+}
+
+[data-theme="navy"] {
+  --primary: #1b2c4e;
+  --secondary: #283f6e;
+  --general-info-background: #dce5f5;
+  --accent: #3b69b8;
+}
+
+[data-theme="burgundy"] {
+  --primary: #661d34;
+  --secondary: #852745;
+  --general-info-background: #f6dfe6;
+  --accent: #c44569;
+}
+
+[data-theme="amber"] {
+  --primary: #7a4412;
+  --secondary: #9c5818;
+  --general-info-background: #faebd2;
+  --accent: #d9821e;
+}
+
 [data-theme="gray"] {
   --primary: #2c3034;
   --secondary: #495057;
@@ -113,6 +141,10 @@ button:hover {
 }
 
 .drag-handle {
+  display: flex;
+  width: 4px;
+  background-color: var(--primary);
+  border-radius: 30px;
   cursor: grab;
   touch-action: none;
   user-select: none;

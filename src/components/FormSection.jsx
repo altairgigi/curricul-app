@@ -5,17 +5,16 @@ export default function FormSection({section, SectionComponent, isCollapsed, isD
 
   const cardContent = (
     <>
+      {isDraggable && (
+        <div 
+          className="drag-handle"
+          role="button"
+          title="Drag to reorder"
+          onMouseDown={(e) => dragControls.start(e)}
+        >
+        </div>
+      )}
       <div className="section-main">
-        {isDraggable && (
-          <div 
-            className="drag-handle"
-            role="button"
-            title="Drag to reorder"
-            onMouseDown={(e) => dragControls.start(e)}
-          >
-            &#9776;
-          </div>
-        )}
         <div className="section-header">
           <h2>
             <input
