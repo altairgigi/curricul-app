@@ -72,13 +72,18 @@ body {
 }
 
 header {
-  padding: 0 10px;
+  display: flex;
+  justify-content: space-between;
+  max-height: 80px;
+  border-bottom: var(--black) solid 2px;
+  background-color: var(--primary);
+  padding: 0 20px;
 }
 
 header > span {
   font-weight: 900;
   font-size: 3rem;
-  color: var(--black)
+  color: var(--white)
 }
 
 h1 {
@@ -103,26 +108,51 @@ h3 {
   color: var(--secondary);
 }
 
-.forms-column h1,
-.forms-column h2,
-.forms-column h3 {
-  color: var(--black);
-} 
-
 span {
   font-size: 1rem;
   font-weight: 400;
   color: var(--black);
 }
 
-header {
-  max-height: 80px;
-  border-bottom: var(--black) solid 2px;
-  background-color: var(--primary);
+.forms-column h1,
+.forms-column h2,
+.forms-column h3 {
+  color: var(--black);
+} 
+
+.language-selector {
+  display: flex;
+  gap: 6px;
 }
 
-header > span {
-  color: var(--white)
+.language-selector svg {
+  display: block;
+  width: 20px;
+  height: auto;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.65;
+  color: var(--white);
+  border: transparent solid 1px;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.language-button:hover {
+  opacity: 1;
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+.language-button.active {
+  opacity: 1;
+  border: var(--primary) solid 1px;
 }
 
 textarea {

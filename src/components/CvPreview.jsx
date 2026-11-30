@@ -1,13 +1,18 @@
-import { Fragment } from "react";
+import { Fragment, useContext } from "react";
+import { LocalisationContext } from "../contexts/localisationContext";
+import Localisation from "../data/localisation";
 
 export default function CvPreview({data, theme}) {
+  const {lang} = useContext(LocalisationContext);
+  const loc = Localisation[lang] ? lang : "en"
+
   const handlePrint = () => {
     window.print();
   };
 
   const setOngoing = (ongoing, date) => {
     if (ongoing) {
-      return "In corso";
+      return Localisation[loc]["ongoing"];
     }
 
     return date;
@@ -37,11 +42,11 @@ export default function CvPreview({data, theme}) {
                 <div className="preview-section preview-general-info" key={section.id}>
                   <h1 className="preview-name">{section.data.firstName} {section.data.lastName}</h1>
                   <span className="preview-info-description">{section.data.description}</span>
-                  <h3>Contacts</h3>
-                  <span className="preview-info-email"><strong>Email:</strong> {section.data.email}</span>
-                  <span className="preview-info-phone"><strong>Phone:</strong> {section.data.phone}</span>
+                  <h3>{Localisation[loc]["contacts"]}</h3>
+                  <span className="preview-info-email"><strong>{Localisation[loc]["email"]}:</strong> {section.data.email}</span>
+                  <span className="preview-info-phone"><strong>{Localisation[loc]["phone"]}:</strong> {section.data.phone}</span>
                   <span className="preview-info-address">
-                    <strong>Address:</strong> {section.data.address}, {section.data.city}
+                    <strong>{Localisation[loc]["address"]}:</strong> {section.data.address}, {section.data.city}
                   </span>
                 </div>
               );
@@ -57,11 +62,11 @@ export default function CvPreview({data, theme}) {
                     return (
                       <div key={item.id} className="education-entry">
                         <h3 className="education-title">{item.title}</h3>
-                        <span className="education-school">Presso {item.school}</span>
+                        <span className="education-school">{Localisation[loc]["at"]} {item.school}</span>
                         <span className="education-date">
                           {formatDate(item.dateBegin)} - {setOngoing(item.ongoing, formatDate(item.dateEnd))}
                         </span>
-                        <span className="education-grade">Voto finale: {item.grade}</span>
+                        <span className="education-grade">{Localisation[loc]["final_vote"]}: {item.grade}</span>
                       </div>
                     );
                   })}
@@ -79,7 +84,7 @@ export default function CvPreview({data, theme}) {
                     return (
                       <div key={item.id} className="experience-entry">
                         <h3 className="experience-role">{item.role}</h3>
-                        <span className="experience-company">Presso {item.company}</span>
+                        <span className="experience-company">{Localisation[loc]["at"]} {item.company}</span>
                         <span className="experience-date">
                           {formatDate(item.dateBegin)} - {setOngoing(item.ongoing, formatDate(item.dateEnd))}
                         </span>
@@ -99,22 +104,22 @@ export default function CvPreview({data, theme}) {
                   
                   <div className="preview-languages">
                     <div className="preview-languages-list">
-                      <span>Madrelingua</span>
+                      <span>{Localisation[loc]["native"]}</span>
                       {section.data.filter((item) => item.native).map((item) => {
                         return (
-                          <>
+                          <Fragment key={item.id}>
                             <span className="language-name">{item.language}</span>
-                          </>
+                          </Fragment>
                         );
                       })}
                     </div>
-                    <span>Lingue Straniere</span>
+                    <span>{Localisation[loc]["foreign"]}</span>
                     <div className="preview-languages-grid">
                       <span></span>
-                      <span>Parlato</span>
-                      <span>Ascolto</span>
-                      <span>Scrittura</span>
-                      <span>Lettura</span>
+                      <span>{Localisation[loc]["speaking"]}</span>
+                      <span>{Localisation[loc]["listening"]}</span>
+                      <span>{Localisation[loc]["writing"]}</span>
+                      <span>{Localisation[loc]["reading"]}</span>
 
                       {section.data.filter((item) => !item.native).map((item) => {
                         return (
@@ -139,7 +144,7 @@ export default function CvPreview({data, theme}) {
                 <div className="preview-section" key={section.id}>
                   <h2>{section.title}</h2>
                   
-                  <h3>Libri</h3>
+                  <h3>{Localisation[loc]["books"]}</h3>
                   {section.data.map((item) => {
                     if(item.format === "book") {
                       return (
@@ -152,7 +157,7 @@ export default function CvPreview({data, theme}) {
                     }
                   })}
 
-                  <h3>Contributi in volume</h3>
+                  <h3>{Localisation[loc]["chapters"]}</h3>
                   {section.data.map((item) => {
                     if(item.format === "chapter") {
                       return (
@@ -165,7 +170,7 @@ export default function CvPreview({data, theme}) {
                     }
                   })}
                   
-                  <h3>Articoli</h3>
+                  <h3>{Localisation[loc]["articles"]}</h3>
                   {section.data.map((item) => {
                     if(item.format === "article") {
                       return (

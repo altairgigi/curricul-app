@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Reorder } from 'framer-motion';
+import { LocalisationContext } from './contexts/localisationContext';
+import Header from './components/Header';
 import defaultData from './data/defaultData';
 import CvPreview from './components/CvPreview';
 import FormSection from './components/FormSection';
@@ -25,6 +27,7 @@ export default function App() {
     const storedData = localStorage.getItem(DATA_KEY);
     return storedData ? JSON.parse(storedData) : defaultData;
   });
+  const [lang, setLang] = useState("en");
   const [theme, setTheme] = useState("blue");
   const [collapsedSections, setCollapsedSections] = useState({});
   const [selectedSection, setSelectedSection] = useState("");
@@ -259,108 +262,108 @@ export default function App() {
   };
 
   return (
-    <div className='app'>
-      <header className='no-print'>
-        <span>CV App</span>
-      </header>
-      <div className='wrapper'>
-        <div className='forms-column no-print'>
-          <FormSection 
-            key={generalSection.id}
-            section={generalSection}
-            SectionComponent={FORM_MAP[generalSection.type]}
-            isCollapsed={!!collapsedSections[generalSection.id]}
-            isDraggable={false}
-            updateItem={updateItem}
-            onToggleCollapse={collapseSection}
-            clearSection={clearSection}
-          />
-          <Reorder.Group 
-            as='div'
-            axis='y'
-            values={draggableSections}
-            onReorder={handleReorder}
-          >
-            {draggableSections.map((section) => {
-              const SectionComponent = FORM_MAP[section.type];
+    <LocalisationContext.Provider value={{lang, setLang}}>
+      <div className='app'>
+        <Header />
+        <div className='wrapper'>
+          <div className='forms-column no-print'>
+            <FormSection 
+              key={generalSection.id}
+              section={generalSection}
+              SectionComponent={FORM_MAP[generalSection.type]}
+              isCollapsed={!!collapsedSections[generalSection.id]}
+              isDraggable={false}
+              updateItem={updateItem}
+              onToggleCollapse={collapseSection}
+              clearSection={clearSection}
+            />
+            <Reorder.Group 
+              as='div'
+              axis='y'
+              values={draggableSections}
+              onReorder={handleReorder}
+            >
+              {draggableSections.map((section) => {
+                const SectionComponent = FORM_MAP[section.type];
 
-              if(!SectionComponent) {
-                return null;
-              }
+                if(!SectionComponent) {
+                  return null;
+                }
 
-              return (
-                <FormSection
-                  key={section.id}
-                  section={section}
-                  SectionComponent={SectionComponent}
-                  isCollapsed={!!collapsedSections[section.id]}
-                  isDraggable={true}
-                  addItem={addItem}
-                  updateItem={updateItem}
-                  deleteItem={deleteItem}
-                  onUpdateTitle={updateTitle}
-                  onToggleCollapse={collapseSection}
-                  moveSection={moveSection}
-                  deleteSection={deleteSection}
-                  clearSection={clearSection}
-                />
-              );
-            })}
-          </Reorder.Group>
-          <div className="form-control-panel">
-            <div className="form-section-selector">
-              <select 
-                value={selectedSection}
-                onChange={(e) => setSelectedSection(e.target.value)}
-              >
-                <option value="" disabled>Choose a section</option>
-                <option value="education">Education</option>
-                <option value="experience">Experience</option>
-                <option value="languages">Languages</option>
-                <option value="publications">Publications</option>
-                <option value="skills">Skills</option>
-              </select>
-              <button 
+                return (
+                  <FormSection
+                    key={section.id}
+                    section={section}
+                    SectionComponent={SectionComponent}
+                    isCollapsed={!!collapsedSections[section.id]}
+                    isDraggable={true}
+                    addItem={addItem}
+                    updateItem={updateItem}
+                    deleteItem={deleteItem}
+                    onUpdateTitle={updateTitle}
+                    onToggleCollapse={collapseSection}
+                    moveSection={moveSection}
+                    deleteSection={deleteSection}
+                    clearSection={clearSection}
+                  />
+                );
+              })}
+            </Reorder.Group>
+            <div className="form-control-panel">
+              <div className="form-section-selector">
+                <select 
+                  value={selectedSection}
+                  onChange={(e) => setSelectedSection(e.target.value)}
+                >
+                  <option value="" disabled>Choose a section</option>
+                  <option value="education">Education</option>
+                  <option value="experience">Experience</option>
+                  <option value="languages">Languages</option>
+                  <option value="publications">Publications</option>
+                  <option value="skills">Skills</option>
+                </select>
+                <button 
+                  type="button"
+                  title="Add a new section"
+                  disabled={!selectedSection}
+                  className="add-section-button"
+                  onClick={() => addSection(selectedSection)}
+                >
+                  Add Section
+                </button>
+              </div>
+
+              <div className='theme-selector'>
+                <label>Theme</label>
+                <select 
+                  value={theme}
+                  onChange={(e) => setTheme(e.target.value)}
+                >
+                  <option value="blue">Blue</option>
+                  <option value="green">Green</option>
+                  <option value="teal">Teal</option>
+                  <option value="navy">Navy</option>
+                  <option value="red">Red</option>
+                  <option value="burgundy">Burgundy</option>
+                  <option value="amber">Amber</option>
+                  <option value="gray">Gray</option>
+                </select>
+              </div>
+
+              <button
                 type="button"
-                title="Add a new section"
-                disabled={!selectedSection}
-                className="add-section-button"
-                onClick={() => addSection(selectedSection)}
+                title="Clear the CV"
+                className="clear-button"
+                onClick={() => clearCv()}
               >
-                Add Section
+                Clear CV
               </button>
             </div>
-
-            <div className='theme-selector'>
-              <label>Theme</label>
-              <select 
-                value={theme}
-                onChange={(e) => setTheme(e.target.value)}
-              >
-                <option value="blue">Blue</option>
-                <option value="green">Green</option>
-                <option value="teal">Teal</option>
-                <option value="navy">Navy</option>
-                <option value="red">Red</option>
-                <option value="burgundy">Burgundy</option>
-                <option value="amber">Amber</option>
-                <option value="gray">Gray</option>
-              </select>
-            </div>
-
-            <button
-              type="button"
-              title="Clear the CV"
-              className="clear-button"
-              onClick={() => clearCv()}
-            >
-              Clear CV
-            </button>
           </div>
+          
+          <CvPreview data={cvData} theme={theme}/>
         </div>
-        
-        <CvPreview data={cvData} theme={theme}/>
       </div>
-    </div>
+    </LocalisationContext.Provider>
   );
 }
