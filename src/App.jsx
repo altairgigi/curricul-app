@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { Reorder } from 'framer-motion';
 import { LocalisationContext } from './contexts/localisationContext';
 import Header from './components/Header';
-import defaultData from './data/defaultData';
-import CvPreview from './components/CvPreview';
 import FormSection from './components/FormSection';
 import GeneralInfo from './components/GeneralInfo';
 import Education from './components/Education';
@@ -11,8 +9,9 @@ import Experience from './components/Experience';
 import Languages from './components/Languages';
 import Publications from './components/Publications';
 import Skills from './components/Skills';
+import CvPreview from './components/CvPreview';
+import { CURRENT_VERSION, DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME, STORAGE_KEY } from './data/defaultData';
 
-const DATA_KEY = "CvData";
 const FORM_MAP = {
   general: GeneralInfo,
   education: Education,
@@ -22,21 +21,48 @@ const FORM_MAP = {
   skills: Skills
 };
 
+const loadInitialState = () => {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+
+    if(data !== null) {
+      const parsedData = JSON.parse(data);
+
+      if(parsedData !== null) {
+        return [
+          parsedData.data ? parsedData.data : DEFAULT_DATA, 
+          parsedData.lang ? parsedData.lang : DEFAULT_LANG, 
+          parsedData.theme ? parsedData.theme : DEFAULT_THEME
+        ];
+      }
+    };
+  } 
+  catch(err) {
+    console.error("Error when loading state: ", err);
+  }
+
+  return [DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME];
+};
+
 export default function App() {
-  const [cvData, setCvData] = useState(() => {
-    const storedData = localStorage.getItem(DATA_KEY);
-    return storedData ? JSON.parse(storedData) : defaultData;
-  });
-  const [lang, setLang] = useState("en");
-  const [theme, setTheme] = useState("blue");
+  const [storedData, storedLang, storedTheme] = loadInitialState();
+
+  const [cvData, setCvData] = useState(storedData);
+  const [lang, setLang] = useState(storedLang);
+  const [theme, setTheme] = useState(storedTheme);
   const [collapsedSections, setCollapsedSections] = useState({});
   const [selectedSection, setSelectedSection] = useState("");
 
   const [generalSection, ...draggableSections] = cvData;
 
   useEffect(() => {
-    localStorage.setItem(DATA_KEY, JSON.stringify(cvData))
-  }, [cvData]);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({version: CURRENT_VERSION, lang: lang, theme: theme, data: cvData}))
+    }
+    catch(err) {
+      console.error("Error when saving state: ", err);
+    }
+  }, [lang, theme, cvData]);
 
   const createSection = (type) => {
     switch(type) {

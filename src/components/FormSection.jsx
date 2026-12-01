@@ -12,6 +12,7 @@ export default function FormSection({section, SectionComponent, isCollapsed, isD
           title="Drag to reorder"
           onMouseDown={(e) => dragControls.start(e)}
         >
+	        &#8942;
         </div>
       )}
       <div className="section-main">

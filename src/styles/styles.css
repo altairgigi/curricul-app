@@ -15,6 +15,13 @@
   --accent: #29afdb;
 }
 
+[data-theme="blue"] {
+  --primary: #3b458d;
+  --secondary: #4551ac;
+  --general-info-background: #c6e2fd;
+  --accent: #29afdb;
+}
+
 [data-theme="red"] {
   --primary: #8d2323;
   --secondary: #b02e2e;
@@ -172,7 +179,9 @@ button:hover {
 
 .drag-handle {
   display: flex;
-  width: 4px;
+  align-items: center;
+  color: var(--white);
+  padding: 0 2px;
   background-color: var(--primary);
   border-radius: 30px;
   cursor: grab;

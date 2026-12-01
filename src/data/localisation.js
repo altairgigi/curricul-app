@@ -1,4 +1,4 @@
-const Localisation = {
+const localisation = {
   en : {
     "contacts": "Contacts",
     "address": "Address",
@@ -94,4 +94,4 @@ const Localisation = {
   }
 };
 
-export default Localisation;
+export default localisation;
