@@ -495,7 +495,7 @@ button:hover {
 }
 
 .clear-button {
-  background-color: red;
+  background-color: crimson;
   color: var(--white);
   padding: 10px;
 }
@@ -503,6 +503,18 @@ button:hover {
 .print-button {
   background-color: green;
   color: var(--white);
+  padding: 10px;
+}
+
+.export-button {
+  background-color: navy;
+  color: var(--white);
+  padding: 10px;
+}
+
+.import-button {
+  background-color: gold;
+  color: var(--black);
   padding: 10px;
 }
 
