@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Reorder } from 'framer-motion';
 import { LocalisationContext } from './contexts/localisationContext';
+import { CURRENT_VERSION, DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME, STORAGE_KEY } from './data/defaultData';
 import Header from './components/Header';
 import FormSection from './components/FormSection';
 import GeneralInfo from './components/GeneralInfo';
@@ -10,7 +11,7 @@ import Languages from './components/Languages';
 import Publications from './components/Publications';
 import Skills from './components/Skills';
 import CvPreview from './components/CvPreview';
-import { CURRENT_VERSION, DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME, STORAGE_KEY } from './data/defaultData';
+import { exportPdf, importPdf } from './pdf/pdfImportExport';
 
 const FORM_MAP = {
   general: GeneralInfo,
@@ -287,6 +288,43 @@ export default function App() {
     ));
   };
 
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const handleExport = async () => {
+    const payload = {version: CURRENT_VERSION, lang: lang, theme: theme, data: cvData}
+
+    try {
+      await exportPdf(payload);      
+    } 
+    catch (error) {
+      console.error("Error when exporting pdf: ", error);
+    }
+  };
+
+  const handleImport = async (event) => {
+    const file = event.target.files?.[0];
+
+    if(!file) {
+      return;
+    }
+
+    try {
+      const [importData, importLang, importTheme] = await importPdf(file);
+      
+      setCvData(importData);
+      setLang(importLang);
+      setTheme(importTheme);
+    }
+    catch (error) {
+      console.error("Error when importing pdf: ", error);
+    }
+    finally {
+      event.target.value = ""
+    }
+  };
+
   return (
     <LocalisationContext.Provider value={{lang, setLang}}>
       <div className='app'>
@@ -387,7 +425,13 @@ export default function App() {
             </div>
           </div>
           
-          <CvPreview data={cvData} theme={theme}/>
+          <CvPreview
+            data={cvData}
+            theme={theme}
+            handleExport={handleExport}
+            handleImport={handleImport}
+            handlePrint={handlePrint}
+          />
         </div>
       </div>
     </LocalisationContext.Provider>

@@ -1,4 +1,4 @@
-const defaultCv = [
+const sampleCv = [
   {
     id: "gen-sec",
     type: "general",
@@ -112,4 +112,4 @@ const defaultCv = [
   }
 ];
 
-export default defaultCv;
+export default sampleCv;

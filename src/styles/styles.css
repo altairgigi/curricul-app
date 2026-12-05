@@ -177,6 +177,11 @@ button:hover {
   box-shadow: 2px 2px 5px var(--black);
 }
 
+button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
 .drag-handle {
   display: flex;
   align-items: center;
