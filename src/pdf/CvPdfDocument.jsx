@@ -64,13 +64,14 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica",
     fontSize: 10,
     color: BASE_COLORS.black,
-    paddingTop: 24,
-    paddingBottom: 28,
-    paddingHorizontal: 28,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingHorizontal: 0,
     gap: 14,
   },
   section: {
     flexDirection: "column",
+    paddingHorizontal: 14,
     gap: 6,
   },
   generalInfoSection: {
@@ -88,7 +89,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     textAlign: "justify",
     fontStyle: "italic",
-    lineHeight: 1.4,
   },
   sectionTitle: {
     fontSize: 16,

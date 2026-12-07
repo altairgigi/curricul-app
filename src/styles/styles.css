@@ -75,7 +75,8 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--white);
-  font-family: "Roboto", sans-serif;
+  font-family: "Roboto", Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
 header {
@@ -85,12 +86,39 @@ header {
   border-bottom: var(--black) solid 2px;
   background-color: var(--primary);
   padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 header > span {
   font-weight: 900;
   font-size: 3rem;
   color: var(--white)
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--primary);
+  border-top: var(--black) solid 2px;
+  padding: 20px;
+}
+
+footer > span {
+  color: var(--white);
+  font-weight: 600;
+}
+
+footer a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 h1 {
@@ -119,6 +147,18 @@ span {
   font-size: 1rem;
   font-weight: 400;
   color: var(--black);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
 }
 
 .forms-column h1,
@@ -194,16 +234,6 @@ button:active {
   user-select: none;
 }
 
-.margin-bottom-10 {
-  margin-bottom: 10px;
-}
-
-.wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  height: 100vh;
-}
-
 .dropdown-container {
   position: relative;
 }
@@ -237,13 +267,15 @@ button:active {
 
 .forms-column, 
 .preview-column .preview-section {
-  padding: 5px 20px 0;
+  padding: 5px 20px 10px;
 }
 
 .forms-column {
   border-right: var(--black) solid 1px;
   overflow-y: auto;
-  min-height: 0;
+  max-height: calc(100vh - 60px);
+  position: sticky;
+  top: 60px;
 }
 
 .education-form, 
@@ -252,6 +284,7 @@ button:active {
 .publications-form {
   display: flex;
   flex-direction: column;
+  padding-bottom: 10px;
 }
 
 .languages-form {
@@ -263,6 +296,7 @@ button:active {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-bottom: 10px;
 }
 
 .language-entry {
@@ -295,6 +329,7 @@ button:active {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  margin-bottom: 10px;
 }
 
 .add-button-form {
@@ -307,6 +342,7 @@ button:active {
 .forms-column .publication-entry {
   padding: 10px;
   border-bottom: var(--primary) solid 1px;
+  margin-bottom: 10px;
 }
 
 .forms-column .skill-entry {
@@ -482,11 +518,11 @@ button:active {
   font-style: italic;
 }
 
-.preview-control-panel, 
-.form-control-panel {
+.control-panel {
   display: flex;
   justify-content: space-between;
-  padding: 10px 10%;
+  padding: 10px 20%;
+  border-top: var(--black) solid 1px;
 }
 
 .form-section-selector {
@@ -497,6 +533,19 @@ button:active {
 .theme-selector {
   display: flex;
   gap: 10px;
+}
+
+.add-section-button {
+  background-color: var(--accent);
+  color: var(--white);
+  padding: 10px;
+}
+
+.add-section-button:disabled {
+  background-color: lightgrey;
+  color: grey;
+  box-shadow: none;
+  cursor: default;
 }
 
 .clear-button {

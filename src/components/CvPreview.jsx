@@ -1,10 +1,9 @@
-import { Fragment, useContext, useRef } from "react";
+import { Fragment, useContext} from "react";
 import { LocalisationContext } from "../contexts/localisationContext";
 import localisation from "../data/localisation";
 
-export default function CvPreview({data, theme, handleExport, handleImport, handlePrint}) {
+export default function CvPreview({data, theme}) {
   const {lang} = useContext(LocalisationContext);
-  const fileInputRef = useRef(null);
   const loc = localisation[lang] ? lang : "en"
 
   const setOngoing = (ongoing, date) => {
@@ -345,43 +344,6 @@ export default function CvPreview({data, theme, handleExport, handleImport, hand
               return null;
           };
         })}
-      </div>
-      
-      <div className="preview-control-panel no-print">
-        <button
-          type="button"
-          title="Print your CV"
-          className="print-button"
-          onClick={handlePrint}
-        >
-          Print
-        </button>
-        
-        <input 
-          type="file"
-          accept="application/pdf"
-          ref={fileInputRef}
-          onChange={handleImport}
-          style={{display: "none"}}
-        >
-        </input>
-        <button
-          type="button"
-          title="Import your CV from PDF"
-          className="import-button"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          Import from PDF
-        </button>
-        
-        <button
-          type="button"
-          title="Export your CV as PDF"
-          className="export-button"
-          onClick={handleExport}
-        >
-          Export as PDF
-        </button>
       </div>
     </div>
   );

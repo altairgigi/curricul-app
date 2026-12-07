@@ -14,7 +14,7 @@ export default function Skills({id, data, onAdd, onDelete}) {
 
   return (
     <div className="skills-form">
-      <div className="skills-list margin-bottom-10">
+      <div className="skills-list">
         {data.map((item) => {
           return (
             <div key={item.id} className="skill-entry">

@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Reorder } from 'framer-motion';
 import { LocalisationContext } from './contexts/localisationContext';
 import { CURRENT_VERSION, DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME, STORAGE_KEY } from './data/defaultData';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import FormSection from './components/FormSection';
 import GeneralInfo from './components/GeneralInfo';
 import Education from './components/Education';
@@ -38,8 +39,8 @@ const loadInitialState = () => {
       }
     };
   } 
-  catch(err) {
-    console.error("Error when loading state: ", err);
+  catch(error) {
+    alert(`Error when loading state: ${error}`);
   }
 
   return [DEFAULT_DATA, DEFAULT_LANG, DEFAULT_THEME];
@@ -54,14 +55,16 @@ export default function App() {
   const [collapsedSections, setCollapsedSections] = useState({});
   const [selectedSection, setSelectedSection] = useState("");
 
+  const fileInputRef = useRef(null);
+
   const [generalSection, ...draggableSections] = cvData;
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({version: CURRENT_VERSION, lang: lang, theme: theme, data: cvData}))
     }
-    catch(err) {
-      console.error("Error when saving state: ", err);
+    catch(error) {
+      alert(`Error when saving state: ${error}`);
     }
   }, [lang, theme, cvData]);
 
@@ -299,7 +302,7 @@ export default function App() {
       await exportPdf(payload);      
     } 
     catch (error) {
-      console.error("Error when exporting pdf: ", error);
+      alert(`Error when exporting pdf: ${error}`);
     }
   };
 
@@ -318,10 +321,12 @@ export default function App() {
       setTheme(importTheme);
     }
     catch (error) {
-      console.error("Error when importing pdf: ", error);
+      alert(`Error when importing pdf: ${error}`);
     }
     finally {
-      event.target.value = ""
+      if(fileInputRef.current != null) {
+        fileInputRef.current.value = ""
+      }
     }
   };
 
@@ -329,7 +334,7 @@ export default function App() {
     <LocalisationContext.Provider value={{lang, setLang}}>
       <div className='app'>
         <Header />
-        <div className='wrapper'>
+        <div className='main'>
           <div className='forms-column no-print'>
             <FormSection 
               key={generalSection.id}
@@ -373,66 +378,98 @@ export default function App() {
                 );
               })}
             </Reorder.Group>
-            <div className="form-control-panel">
-              <div className="form-section-selector">
-                <select 
-                  value={selectedSection}
-                  onChange={(e) => setSelectedSection(e.target.value)}
-                >
-                  <option value="" disabled>Choose a section</option>
-                  <option value="education">Education</option>
-                  <option value="experience">Experience</option>
-                  <option value="languages">Languages</option>
-                  <option value="publications">Publications</option>
-                  <option value="skills">Skills</option>
-                </select>
-                <button 
-                  type="button"
-                  title="Add a new section"
-                  disabled={!selectedSection}
-                  className="add-section-button"
-                  onClick={() => addSection(selectedSection)}
-                >
-                  Add Section
-                </button>
-              </div>
-
-              <div className='theme-selector'>
-                <label>Theme</label>
-                <select 
-                  value={theme}
-                  onChange={(e) => setTheme(e.target.value)}
-                >
-                  <option value="blue">Blue</option>
-                  <option value="green">Green</option>
-                  <option value="teal">Teal</option>
-                  <option value="navy">Navy</option>
-                  <option value="red">Red</option>
-                  <option value="burgundy">Burgundy</option>
-                  <option value="amber">Amber</option>
-                  <option value="gray">Gray</option>
-                </select>
-              </div>
-
-              <button
-                type="button"
-                title="Clear the CV"
-                className="clear-button"
-                onClick={() => clearCv()}
-              >
-                Clear CV
-              </button>
-            </div>
-          </div>
-          
+          </div>  
           <CvPreview
             data={cvData}
             theme={theme}
-            handleExport={handleExport}
-            handleImport={handleImport}
-            handlePrint={handlePrint}
           />
         </div>
+        <div className="control-panel no-print">
+          <div className="form-section-selector">
+            <select 
+              value={selectedSection}
+              onChange={(e) => setSelectedSection(e.target.value)}
+            >
+              <option value="" disabled>Choose a section</option>
+              <option value="education">Education</option>
+              <option value="experience">Experience</option>
+              <option value="languages">Languages</option>
+              <option value="publications">Publications</option>
+              <option value="skills">Skills</option>
+            </select>
+            <button 
+              type="button"
+              title="Add a new section"
+              disabled={!selectedSection}
+              className="add-section-button"
+              onClick={() => addSection(selectedSection)}
+            >
+              Add Section
+            </button>
+          </div>
+
+          <div className='theme-selector'>
+            <label>Choose a theme</label>
+            <select 
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+            >
+              <option value="blue">Blue</option>
+              <option value="green">Green</option>
+              <option value="teal">Teal</option>
+              <option value="navy">Navy</option>
+              <option value="red">Red</option>
+              <option value="burgundy">Burgundy</option>
+              <option value="amber">Amber</option>
+              <option value="gray">Gray</option>
+            </select>
+          </div>
+          
+          <button
+          type="button"
+          title="Print your CV"
+          className="print-button"
+          onClick={handlePrint}
+          >
+            Print CV
+          </button>
+          
+          <button
+            type="button"
+            title="Export your CV as PDF"
+            className="export-button"
+            onClick={handleExport}
+          >
+            Export as PDF
+          </button>
+
+          <input 
+            type="file"
+            accept="application/pdf"
+            ref={fileInputRef}
+            onChange={handleImport}
+            style={{display: "none"}}
+          >
+          </input>
+          <button
+            type="button"
+            title="Import your CV from PDF"
+            className="import-button"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            Import from PDF
+          </button>
+
+          <button
+            type="button"
+            title="Clear the CV"
+            className="clear-button"
+            onClick={() => clearCv()}
+          >
+            Clear CV
+          </button>
+        </div>
+        <Footer />
       </div>
     </LocalisationContext.Provider>
   );

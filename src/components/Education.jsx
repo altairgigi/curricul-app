@@ -23,7 +23,7 @@ export default function Education({id, data, onAdd, onUpdate, onDelete}) {
     <div className="education-form">
       {data.map((item) => {
         return (
-          <div key={item.id} className="education-entry margin-bottom-10">
+          <div key={item.id} className="education-entry">
             <SchoolNameInput
               item={item}
               onChange={handleItemChange}

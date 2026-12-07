@@ -26,7 +26,7 @@ export default function Publications({id, data, onAdd, onUpdate, onDelete}) {
     <div className="publications-form">
       {data.map((item) => {
         return (
-          <div key={item.id} className="publication-entry margin-bottom-10">
+          <div key={item.id} className="publication-entry">
             <div className="form-field">
               <label>Title</label>
               <input

@@ -3,13 +3,29 @@ import { decodePDFRawStream, PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStre
 import { CURRENT_VERSION, STORAGE_KEY } from "../data/defaultData";
 import CvPdfDocument from "./CvPdfDocument";
 
+function normalise(string) {
+  if(string == null) {
+    return "";
+  }
+
+  if(typeof string === "string") {
+    let normalisedString = string.toLowerCase();
+    normalisedString = normalisedString.normalize("NFD");
+    normalisedString = normalisedString.replace(/[\u0300-\u036f]/g, "").replace(/[ ]+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/^[-]+|[-]+$/g, "").replace(/[-]{2,}/g, "-");
+    
+    return normalisedString;
+  }
+
+  return ""
+};
+
 export async function exportPdf (payload) {
   const fileName = (() => {
     if(payload != null && typeof payload === "object" && Array.isArray(payload.data)) {
       const section = payload.data.find(section => section.type === "general");
-      const firstName = section?.data?.firstName ? section?.data?.firstName : "";
-      const lastName = section?.data?.lastName ? section?.data?.lastName : "";
-  
+      const firstName = normalise(section?.data?.firstName ? section?.data?.firstName : "");
+      const lastName = normalise(section?.data?.lastName ? section?.data?.lastName : "");
+      
       if(firstName && firstName.trim().length > 0) {
         if(lastName && lastName.trim().length > 0) {
           return `cv_${firstName}_${lastName}.pdf`;

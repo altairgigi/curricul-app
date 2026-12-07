@@ -17,7 +17,7 @@ export default function Experience({id, data, onAdd, onUpdate, onDelete}) {
     <div className="experience-form">
       {data.map((item) => {
         return (
-          <div key={item.id} className="experience-entry margin-bottom-10">
+          <div key={item.id} className="experience-entry">
             <div className="form-field">
               <label>Role</label>
               <input

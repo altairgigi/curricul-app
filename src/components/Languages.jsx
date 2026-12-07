@@ -25,7 +25,7 @@ export default function Languages({id, data, onAdd, onUpdate, onDelete}) {
 
   return (
     <div className="languages-form">
-      <div className="languages-list margin-bottom-10">
+      <div className="languages-list">
         {data.map((item) => {
           return (
             <div key={item.id} className="language-entry">
@@ -72,7 +72,7 @@ export default function Languages({id, data, onAdd, onUpdate, onDelete}) {
         })}
       </div>
 
-      <div className="add-button-form margin-bottom-10">
+      <div className="add-button-form">
         <input
           type="text"
           name="language"

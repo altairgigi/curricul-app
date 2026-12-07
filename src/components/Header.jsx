@@ -15,7 +15,7 @@ export default function Header () {
 
   return (
     <header className='no-print'>
-        <span>CV App</span>
+        <span>CurriculApp</span>
         <div className="language-selector">
           {LANGUAGES.map((language) => {
             return (
