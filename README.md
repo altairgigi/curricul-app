@@ -1,4 +1,8 @@
 # CurriculApp
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-%23323330.svg?logo=javascript&logoColor=%23F7DF1E)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat&logo=framer&logoColor=white)
+![PDF](https://img.shields.io/badge/PDF_Import/Export-EC1C24?style=flat&logo=files&logoColor=white)
 
 A web application to write and manage your resume (curriculum vitae) in an Europass-like format. Create as many sections as you need from five presets, with built-in support for English, Italian, German, French, and Spanish.
 
@@ -32,6 +36,8 @@ To print or save the resume using the browser engine, click the green "Print CV"
 - **react-pdf/renderer** — Declarative PDF generation to define the exported layout
 - **pdf-lib** — PDF creation and JSON attachment through arraybuffer byte copy
 - **Framer Motion** — Layout transitions and UI animations to collapse/expand and reorder
+- **country-flag-icons** — For the language selector
+- **CSS3** — Single-file styling to obtain a clean UI/UX
 
 ## How to install
 
