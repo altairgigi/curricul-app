@@ -385,89 +385,95 @@ export default function App() {
           />
         </div>
         <div className="control-panel no-print">
-          <div className="form-section-selector">
-            <select 
-              value={selectedSection}
-              onChange={(e) => setSelectedSection(e.target.value)}
-            >
-              <option value="" disabled>Choose a section</option>
-              <option value="education">Education</option>
-              <option value="experience">Experience</option>
-              <option value="languages">Languages</option>
-              <option value="publications">Publications</option>
-              <option value="skills">Skills</option>
-            </select>
-            <button 
+          <div className="control-panel-group">
+            <div className="form-section-selector">
+              <select 
+                value={selectedSection}
+                onChange={(e) => setSelectedSection(e.target.value)}
+              >
+                <option value="" disabled>Choose a section</option>
+                <option value="education">Education</option>
+                <option value="experience">Experience</option>
+                <option value="languages">Languages</option>
+                <option value="publications">Publications</option>
+                <option value="skills">Skills</option>
+              </select>
+              <button 
+                type="button"
+                title="Add a new section"
+                disabled={!selectedSection}
+                className="add-section-button"
+                onClick={() => addSection(selectedSection)}
+              >
+                Add Section
+              </button>
+            </div>
+
+            <div className='theme-selector'>
+              <label>Choose a theme</label>
+              <select 
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+              >
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="teal">Teal</option>
+                <option value="navy">Navy</option>
+                <option value="red">Red</option>
+                <option value="burgundy">Burgundy</option>
+                <option value="amber">Amber</option>
+                <option value="gray">Gray</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="control-panel-group">
+            <button
               type="button"
-              title="Add a new section"
-              disabled={!selectedSection}
-              className="add-section-button"
-              onClick={() => addSection(selectedSection)}
+              title="Clear the CV"
+              className="clear-button"
+              onClick={() => clearCv()}
             >
-              Add Section
+              Clear CV
+            </button>
+
+            <button
+            type="button"
+            title="Print your CV"
+            className="print-button"
+            onClick={handlePrint}
+            >
+              Print CV
             </button>
           </div>
 
-          <div className='theme-selector'>
-            <label>Choose a theme</label>
-            <select 
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
+          <div className="control-panel-group">
+            <button
+              type="button"
+              title="Export your CV as PDF"
+              className="export-button"
+              onClick={handleExport}
             >
-              <option value="blue">Blue</option>
-              <option value="green">Green</option>
-              <option value="teal">Teal</option>
-              <option value="navy">Navy</option>
-              <option value="red">Red</option>
-              <option value="burgundy">Burgundy</option>
-              <option value="amber">Amber</option>
-              <option value="gray">Gray</option>
-            </select>
+              Export as PDF
+            </button>
+
+            <input 
+              type="file"
+              accept="application/pdf"
+              ref={fileInputRef}
+              onChange={handleImport}
+              style={{display: "none"}}
+            >
+            </input>
+            <button
+              type="button"
+              title="Import your CV from PDF"
+              className="import-button"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              Import from PDF
+            </button>
           </div>
-          
-          <button
-          type="button"
-          title="Print your CV"
-          className="print-button"
-          onClick={handlePrint}
-          >
-            Print CV
-          </button>
-          
-          <button
-            type="button"
-            title="Export your CV as PDF"
-            className="export-button"
-            onClick={handleExport}
-          >
-            Export as PDF
-          </button>
-
-          <input 
-            type="file"
-            accept="application/pdf"
-            ref={fileInputRef}
-            onChange={handleImport}
-            style={{display: "none"}}
-          >
-          </input>
-          <button
-            type="button"
-            title="Import your CV from PDF"
-            className="import-button"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            Import from PDF
-          </button>
-
-          <button
-            type="button"
-            title="Clear the CV"
-            className="clear-button"
-            onClick={() => clearCv()}
-          >
-            Clear CV
-          </button>
         </div>
         <Footer />
       </div>

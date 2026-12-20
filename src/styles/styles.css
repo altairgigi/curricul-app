@@ -149,6 +149,17 @@ span {
   color: var(--black);
 }
 
+input,
+textarea,
+select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+textarea {
+  min-height: 100px;
+}
+
 .app {
   display: flex;
   flex-direction: column;
@@ -158,7 +169,8 @@ span {
 .main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: minmax(0, 1fr) 1.5fr;
+  min-width: 0;
 }
 
 .forms-column h1,
@@ -200,10 +212,6 @@ span {
 .language-button.active {
   opacity: 1;
   border: var(--primary) solid 1px;
-}
-
-textarea {
-  min-height: 100px;
 }
 
 button {
@@ -263,6 +271,7 @@ button:active {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .forms-column, 
@@ -340,9 +349,10 @@ button:active {
 .forms-column .education-entry, 
 .forms-column .experience-entry,
 .forms-column .publication-entry {
-  padding: 10px;
+  padding: 0 10px 10px;
   border-bottom: var(--primary) solid 1px;
   margin-bottom: 10px;
+  min-width: 0;
 }
 
 .forms-column .skill-entry {
@@ -363,24 +373,34 @@ button:active {
   border: var(--secondary) solid 1px;
   border-radius: 10px;
   box-shadow: 2px 2px 5px var(--black);
+  min-width: 0;
+}
+
+.section-body {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
 }
 
 .section-main {
   flex: 1;
   min-height: 0;
+  min-width: 0;
 }
 
-.section-body-wrapper {
+.section-form-wrapper {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.25s ease;
+  padding-top: 10px;
 }
 
-.section-body-wrapper.collapsed {
+.section-form-wrapper.collapsed {
   grid-template-rows: 0fr;
 }
 
-.section-body {
+.section-form {
   overflow: hidden;
   min-width: 0;
 }
@@ -399,6 +419,7 @@ button:active {
 }
 
 .section-button {
+  min-width: 24px;
   padding: 6px;
 }
 
@@ -416,12 +437,15 @@ button:active {
   display: flex;
   flex-direction: column;
   padding-bottom: 20px;
+  min-width: 0;
 }
 
 .form-dates,
 .form-pages {
   display: flex;
-  gap: 50px;
+  flex-wrap: wrap;
+  gap: 5%;
+  min-width: 0;
 }
 
 .delete-entry-button {
@@ -440,6 +464,7 @@ button:active {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .preview-column .preview-general-info {
@@ -475,6 +500,7 @@ button:active {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
+  min-width: 0;
 }
 
 .language-name {
@@ -520,9 +546,16 @@ button:active {
 
 .control-panel {
   display: flex;
-  justify-content: space-between;
+  gap: 25px;
+  justify-content: center;
   padding: 10px 20%;
   border-top: var(--black) solid 1px;
+}
+
+.control-panel-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
 }
 
 .form-section-selector {
@@ -572,8 +605,7 @@ button:active {
   padding: 10px;
 }
 
-@media print
-{    
+@media print {    
   .no-print, 
   .no-print * {
     display: none !important;
@@ -584,5 +616,91 @@ button:active {
     top: 0;
     left: 0;
     width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .language-selector {
+    justify-content: end;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  
+  .forms-column {
+    position: static;
+  }
+
+  .forms-column, 
+  .preview-column .preview-section {
+    padding: 5px 10px 10px;
+  }
+
+  .section-body {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .section-control-panel {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+
+  .section-control-panel > button {
+    width: 40px;
+  }
+
+  .form-dates,
+  .form-pages {
+    gap: 10px;
+  }
+
+  .preview-languages-grid {
+    grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  }
+  
+  .preview-languages-grid span {
+    overflow-wrap: break-word;
+    word-break: break-word; 
+    hyphens: auto;
+    min-width: 0;
+  }
+
+  .preview-skills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .control-panel {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .control-panel-group:first-child {
+    flex-direction: column;
+  }
+
+  .control-panel-group:first-child button,
+  .control-panel-group:first-child label,
+  .control-panel-group:first-child select {
+    flex: 1;
+    padding: 10px;
+  }
+
+  .control-panel-group {
+    gap: 10px;
+  }
+
+  .control-panel-group > button {
+    flex: 1;
   }
 }
